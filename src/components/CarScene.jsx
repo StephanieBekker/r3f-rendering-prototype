@@ -4,10 +4,11 @@ import { Bounds, OrbitControls } from "@react-three/drei";
 import Car from "./Car.jsx";
 
 // 3D scene with lights, camera controls and the car
-function CarScene() {
+// frameloop is the only difference between version A and B.
+function CarScene({ frameloop }) {
   return (
     <div className="scene">
-      <Canvas camera={{ position: [6, 3, 7], fov: 45 }}>
+      <Canvas frameloop={frameloop} camera={{ position: [6, 3, 7], fov: 45 }}>
         <ambientLight intensity={0.6} />
         <directionalLight position={[5, 8, 5]} intensity={2} />
         <directionalLight position={[-5, 4, -5]} intensity={1} />
