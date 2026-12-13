@@ -4,12 +4,15 @@ import { Bounds, OrbitControls } from "@react-three/drei";
 import Car from "./Car.jsx";
 import StudioEnvironment from "./StudioEnvironment.jsx";
 import ViewControls from "./ViewControls.jsx";
+import ZoomAnimator from "./ZoomAnimator.jsx";
 
 // 3D scene with lights, camera controls and car
 // frameloop is the only difference between version A and B.
 function CarScene({ frameloop, paintColor }) {
   // Gives ViewControls access to OrbitControls inside the Canvas.
   const controlsRef = useRef(null);
+  // Remaining zoom shared by ViewControls and ZoomAnimator
+  const zoomRef = useRef(0);
   return (
     <>
       {/* Text alternative for the Canvas (WCAG 1.1.1) */}
@@ -29,9 +32,10 @@ function CarScene({ frameloop, paintColor }) {
           </Suspense>
           {/* Rotate, zoom and pan the camera with mouse or touch. */}
           <OrbitControls ref={controlsRef} makeDefault />
+          <ZoomAnimator zoomRef={zoomRef} />
         </Canvas>
       </div>
-      <ViewControls controlsRef={controlsRef} />
+      <ViewControls controlsRef={controlsRef} zoomRef={zoomRef} />
     </>
   );
 }

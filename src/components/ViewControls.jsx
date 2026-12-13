@@ -1,25 +1,20 @@
+import { invalidate } from "@react-three/fiber";
 // One rotate step is 22.5 degrees
 const ROTATE_STEP = Math.PI / 8;
 // Zoom factor per click
 const ZOOM_STEP = 0.8;
 
 // Rotate and zoom buttons, keyboard alternative to dragging in the Canvas (WCAG 2.1.1)
-function ViewControls({ controlsRef }) {
+function ViewControls({ controlsRef, zoomRef }) {
   function rotate(angle) {
     const controls = controlsRef.current;
     controls.setAzimuthalAngle(controls.getAzimuthalAngle() + angle);
   }
-  // Eases the zoom out like the damped rotation, each frame zooms part of the rest
+  // ZoomAnimator eases the zoom inside the Canvas.
+  // invalidate() starts the frames in version B.
   function zoom(factor) {
-    let rest = Math.log(factor);
-    function animate() {
-      const part = rest * controlsRef.current.dampingFactor;
-
-      controlsRef.current.dollyIn(Math.exp(part));
-      rest -= part;
-      if (Math.abs(rest) > 0.001) requestAnimationFrame(animate);
-    }
-    requestAnimationFrame(animate);
+    zoomRef.current += Math.log(factor);
+    invalidate();
   }
   return (
     <div className="view-controls" role="group" aria-label="View">
