@@ -8,7 +8,7 @@ import {
 } from "@react-three/drei";
 import Car from "./Car.jsx";
 
-// 3D scene with lights, camera controls and the car
+// 3D scene with lights, camera controls and car
 // frameloop is the only difference between version A and B.
 function CarScene({ frameloop }) {
   return (

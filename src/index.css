@@ -1,4 +1,4 @@
-/* Remove the default page margin */
+/* Remove the default page margin. */
 body {
   margin: 0;
   font-family: system-ui, sans-serif;
@@ -32,7 +32,7 @@ nav ul {
   list-style: none;
 }
 
-/* Marks the open version, not by color alone for accessibility. */
+/* Marks the open version, without relying on color (WCAG 1.4.1). */
 nav a[aria-current="page"] {
   font-weight: bold;
 }
