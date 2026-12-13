@@ -13,6 +13,11 @@ The same 3D car scene is built in two versions. The only difference is the
 
 Both versions are measured for energy use on a Raspberry Pi.
 
+## Live versions
+
+- A, continuous rendering: https://r3f-rendering-prototype.vercel.app/?frameloop=always
+- B, on-demand rendering: https://r3f-rendering-prototype.vercel.app/?frameloop=demand
+
 ## Features (in progress)
 
 - Rotate and zoom the car
@@ -22,7 +27,9 @@ Both versions are measured for energy use on a Raspberry Pi.
 ## Tech
 
 - React 19 and Vite 8
+- three.js, React Three Fiber and Drei
 - JavaScript and ESLint
+- GitHub Actions and Vercel
 
 ## Run locally
 

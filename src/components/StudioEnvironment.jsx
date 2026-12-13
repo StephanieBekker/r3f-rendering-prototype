@@ -2,7 +2,7 @@ import { memo } from "react";
 import { Environment, Lightformer } from "@react-three/drei";
 
 // Environment map for realistic reflections on glass and paint
-// memo: no re-render on paint, so the cube map is not redrawn
+// memo skips re-render when paint changes, so Environment does not redraw its cube map.
 function StudioEnvironment() {
   return (
     <Environment resolution={256}>
