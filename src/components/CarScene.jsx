@@ -8,9 +8,9 @@ import {
 } from "@react-three/drei";
 import Car from "./Car.jsx";
 
-// 3D scene with lights, camera controls and the car
+// 3D scene with lights, camera controls and car
 // frameloop is the only difference between version A and B.
-function CarScene({ frameloop }) {
+function CarScene({ frameloop, paintColor }) {
   return (
     <div className="scene">
       <Canvas frameloop={frameloop} camera={{ position: [6, 3, 7], fov: 45 }}>
@@ -45,7 +45,7 @@ function CarScene({ frameloop }) {
         <Suspense fallback={null}>
           {/* Bounds fits the camera to the car on every screen size. */}
           <Bounds fit clip observe margin={1.1}>
-            <Car />
+            <Car paintColor={paintColor} />
           </Bounds>
         </Suspense>
         {/* Rotate, zoom and pan the camera with mouse or touch. */}
