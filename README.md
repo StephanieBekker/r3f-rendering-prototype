@@ -1,16 +1,41 @@
-# React + Vite
+# r3f-rendering-prototype
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Prototype comparing continuous and on-demand rendering in React Three Fiber.
+Made for my synopsis exam, PBA Web Development, Zealand, December 2026.
 
-Currently, two official plugins are available:
+## Purpose
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+The same 3D car scene is built in two versions. The only difference is the
+`frameloop` setting on the Canvas:
 
-## React Compiler
+- `always`: renders every frame
+- `demand`: renders only when something changes
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Both versions are measured for energy use on a Raspberry Pi.
 
-## Expanding the ESLint configuration
+## Features (in progress)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Rotate and zoom the car
+- Change the paint color
+- Open and close the doors
+
+## Tech
+
+- React 19 and Vite 8
+- JavaScript and ESLint
+
+## Run locally
+
+    npm install
+    npm run dev
+
+## 3D model
+
+"2021 BMW M4 Competition" (https://skfb.ly/oGTnZ) by Ricy is licensed under
+Creative Commons Attribution-NonCommercial
+(http://creativecommons.org/licenses/by-nc/4.0/).
+
+Changes: the original animation was removed, new door animations were made in
+Blender, and the paint material was renamed.
+
+BMW and M4 are trademarks of BMW AG. This project is not affiliated with BMW.
