@@ -8,7 +8,7 @@ function Car() {
   return <primitive object={scene} />;
 }
 
-// Start loading the model before the component is rendered
+// Preload the model before the component is rendered.
 useGLTF.preload(MODEL_PATH);
 
 export default Car;
