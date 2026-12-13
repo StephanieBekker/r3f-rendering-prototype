@@ -1,0 +1,34 @@
+/* Remove the default page margin */
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+}
+
+/* The app fills the viewport. dvh follows the browser bars on mobile. */
+#root {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+
+header {
+  padding: 0.5rem 1rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+/* main and the 3D scene take the rest of the height. min-height: 0 lets them shrink. */
+main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.scene {
+  flex: 1;
+  min-height: 0;
+}
