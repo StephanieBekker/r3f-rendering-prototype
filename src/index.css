@@ -50,7 +50,7 @@ main {
   min-height: 0;
 }
 
-/* Color buttons under the 3D scene */
+/* Paint colors under the 3D scene */
 fieldset {
   display: flex;
   flex-wrap: wrap;
@@ -67,10 +67,11 @@ button {
   cursor: pointer;
 }
 
-/* Marks the chosen color without relying on color (WCAG 1.4.1). */
-button[aria-pressed="true"] {
-  font-weight: bold;
-  outline: 2px solid currentColor;
+label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
 }
 
 .swatch {
