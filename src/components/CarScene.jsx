@@ -3,7 +3,7 @@ import { Canvas } from "@react-three/fiber";
 import { Bounds, OrbitControls } from "@react-three/drei";
 import Car from "./Car.jsx";
 
-// 3D scene with lights, camera controls and the car.
+// 3D scene with lights, camera controls and the car
 function CarScene() {
   return (
     <div className="scene">
@@ -11,14 +11,14 @@ function CarScene() {
         <ambientLight intensity={0.6} />
         <directionalLight position={[5, 8, 5]} intensity={2} />
         <directionalLight position={[-5, 4, -5]} intensity={1} />
-        {/* Suspense waits for the model file to load before React renders the car */}
+        {/* Suspense waits for the model file to load before React renders the car. */}
         <Suspense fallback={null}>
-          {/* Bounds fits the camera to the car on every screen size */}
+          {/* Bounds fits the camera to the car on every screen size. */}
           <Bounds fit clip observe margin={1.1}>
             <Car />
           </Bounds>
         </Suspense>
-        {/* Rotate, zoom and pan the camera with mouse or touch */}
+        {/* Rotate, zoom and pan the camera with mouse or touch. */}
         <OrbitControls makeDefault />
       </Canvas>
     </div>

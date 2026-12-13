@@ -1,0 +1,44 @@
+# CI/CD: check and build the code on every push and pull request, and deploy main to Vercel.
+name: CI/CD
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # Download the code into the runner.
+      - uses: actions/checkout@v7
+      # Set up Node 26 and cache dependencies.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: "npm"
+      # Install dependencies, run linting and build the code.
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+
+  deploy:
+    # Run only after a green build, and only on push to main.
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    # Vercel CLI reads the token, team ID and project ID from these variables.
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      # Each job runs on a new runner, so download the code and set up Node again.
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      # Install Vercel CLI, fetch project settings, build and deploy to production.
+      - run: npm install --global vercel@69.1.0
+      - run: vercel pull --yes --environment=production
+      - run: vercel build --prod
+      - run: vercel deploy --prebuilt --prod
