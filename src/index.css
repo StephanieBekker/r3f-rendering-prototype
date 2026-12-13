@@ -12,12 +12,29 @@ body {
 }
 
 header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
   padding: 0.5rem 1rem;
 }
 
 h1 {
   margin: 0;
   font-size: 1.25rem;
+}
+
+nav ul {
+  display: flex;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Marks the open version, not by color alone for accessibility. */
+nav a[aria-current="page"] {
+  font-weight: bold;
 }
 
 /* main and the 3D scene take the rest of the height. min-height: 0 lets them shrink. */
