@@ -1,22 +1,33 @@
 import paintColors from "../data/paintColors.js";
 
-// Radio group for paint colors, outside the Canvas
-function PaintPicker({ paintColor, onChange }) {
+const FINISHES = ["Solid", "Metallic"];
+
+// Radio group for paint colors, grouped by finish, beside the 3D scene
+function PaintPicker({ paint, onChange }) {
   return (
-    <fieldset>
+    <fieldset className="paint-picker">
       <legend>Paint color</legend>
-      {paintColors.map((color) => (
-        <label key={color.value}>
-          <input
-            type="radio"
-            name="paint-color"
-            value={color.value}
-            checked={color.value === paintColor}
-            onChange={(event) => onChange(event.target.value)}
-          />
-          <span className="swatch" style={{ backgroundColor: color.value }} />
-          {color.name}
-        </label>
+      <p className="paint-name">{paint.name}</p>
+      {/* All inputs share one name, so Solid and Metallic form one radio group. */}
+      {FINISHES.map((finish) => (
+        <fieldset key={finish} className="finish-group">
+          <legend>{finish}</legend>
+          {paintColors
+            .filter((color) => color.finish === finish)
+            .map((color) => (
+              <input
+                key={color.value}
+                type="radio"
+                name="paint-color"
+                value={color.value}
+                aria-label={color.name}
+                title={color.name}
+                checked={color === paint}
+                onChange={() => onChange(color)}
+                style={{ backgroundColor: color.value }}
+              />
+            ))}
+        </fieldset>
       ))}
     </fieldset>
   );

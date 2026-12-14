@@ -8,7 +8,7 @@ import ZoomAnimator from "./ZoomAnimator.jsx";
 
 // 3D scene with lights, camera controls and car
 // frameloop is the only difference between version A and B.
-function CarScene({ frameloop, paintColor }) {
+function CarScene({ frameloop, paint }) {
   // Gives ViewControls access to OrbitControls inside the Canvas.
   const controlsRef = useRef(null);
   // Remaining zoom shared by ViewControls and ZoomAnimator
@@ -17,7 +17,6 @@ function CarScene({ frameloop, paintColor }) {
   const hotspotLayerRef = useRef(null);
   return (
     <>
-      {/* Text alternative for the Canvas (WCAG 1.1.1) */}
       <div className="scene">
         {/* Text alternative for the Canvas (WCAG 1.1.1) */}
         <div
@@ -39,7 +38,7 @@ function CarScene({ frameloop, paintColor }) {
               {/* Bounds fits the camera to the car on every screen size. */}
               <Bounds fit clip observe margin={1.1}>
                 <Car
-                  paintColor={paintColor}
+                  paint={paint}
                   hotspotLayerRef={hotspotLayerRef}
                 />
               </Bounds>
