@@ -13,27 +13,43 @@ function CarScene({ frameloop, paintColor }) {
   const controlsRef = useRef(null);
   // Remaining zoom shared by ViewControls and ZoomAnimator
   const zoomRef = useRef(0);
+  // DOM layer for door hotspots, outside the Canvas text alternative
+  const hotspotLayerRef = useRef(null);
   return (
     <>
       {/* Text alternative for the Canvas (WCAG 1.1.1) */}
-      <div className="scene" role="img" aria-label="3D model of BMW M4">
-        <Canvas frameloop={frameloop} camera={{ position: [6, 3, 7], fov: 45 }}>
-          <ambientLight intensity={0.6} />
-          <directionalLight position={[5, 8, 5]} intensity={2} />
-          <directionalLight position={[-5, 4, -5]} intensity={1} />
-          <StudioEnvironment />
+      <div className="scene">
+        {/* Text alternative for the Canvas (WCAG 1.1.1) */}
+        <div
+          className="scene-canvas"
+          role="img"
+          aria-label="3D model of BMW M4"
+        >
+          <Canvas
+            frameloop={frameloop}
+            camera={{ position: [6, 3, 7], fov: 45 }}
+          >
+            <ambientLight intensity={0.6} />
+            <directionalLight position={[5, 8, 5]} intensity={2} />
+            <directionalLight position={[-5, 4, -5]} intensity={1} />
+            <StudioEnvironment />
 
-          {/* Suspense waits for the model file to load before React renders the car. */}
-          <Suspense fallback={null}>
-            {/* Bounds fits the camera to the car on every screen size. */}
-            <Bounds fit clip observe margin={1.1}>
-              <Car paintColor={paintColor} />
-            </Bounds>
-          </Suspense>
-          {/* Rotate, zoom and pan the camera with mouse or touch. */}
-          <OrbitControls ref={controlsRef} makeDefault />
-          <ZoomAnimator zoomRef={zoomRef} />
-        </Canvas>
+            {/* Suspense waits for the model file to load before React renders the car. */}
+            <Suspense fallback={null}>
+              {/* Bounds fits the camera to the car on every screen size. */}
+              <Bounds fit clip observe margin={1.1}>
+                <Car
+                  paintColor={paintColor}
+                  hotspotLayerRef={hotspotLayerRef}
+                />
+              </Bounds>
+            </Suspense>
+            {/* Rotate, zoom and pan the camera with mouse or touch. */}
+            <OrbitControls ref={controlsRef} makeDefault />
+            <ZoomAnimator zoomRef={zoomRef} />
+          </Canvas>
+        </div>
+        <div ref={hotspotLayerRef} className="hotspot-layer" />
       </div>
       <ViewControls controlsRef={controlsRef} zoomRef={zoomRef} />
     </>
