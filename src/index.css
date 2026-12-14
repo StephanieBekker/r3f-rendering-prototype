@@ -46,8 +46,50 @@ main {
 }
 
 .scene {
+  position: relative;
   flex: 1;
   min-height: 0;
+}
+
+.scene-canvas {
+  height: 100%;
+}
+
+/* Covers the Canvas. Only the hotspot buttons take pointer events. */
+.hotspot-layer {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Door hotspot, white dot in a see-through ring. 24px meets WCAG 2.5.8 target size. */
+.hotspot {
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 2px solid rgb(255 255 255/ 0.9);
+  border-radius: 50%;
+  background: radial-gradient(#fff 0 28%, rgb(255 255 255/ 0.35) 32%);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.3);
+  pointer-events: auto;
+}
+
+/* Stronger ring on hover, no animation */
+.hotspot:hover {
+  background: radial-gradient(#fff 0 28%, rgb(255 255 255/ 0.6) 32%);
+}
+
+.hotspot:focus-visible {
+  outline: 3px solid #005fcc;
+  outline-offset: 2px;
+}
+
+/* Hidden when the door faces away, but still reachable with Tab */
+.hotspot.faces-away:not(:focus-visible) {
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* Paint colors under the 3D scene */
