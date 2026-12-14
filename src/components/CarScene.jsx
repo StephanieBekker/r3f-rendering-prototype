@@ -2,13 +2,14 @@ import { Suspense, useRef } from "react";
 import { Canvas } from "@react-three/fiber";
 import { Bounds, OrbitControls } from "@react-three/drei";
 import Car from "./Car.jsx";
+import HotspotReveal from "./HotspotReveal.jsx";
 import StudioEnvironment from "./StudioEnvironment.jsx";
 import ViewControls from "./ViewControls.jsx";
 import ZoomAnimator from "./ZoomAnimator.jsx";
 
 // 3D scene with lights, camera controls and car
 // frameloop is the only difference between version A and B.
-function CarScene({ frameloop, paintColor }) {
+function CarScene({ frameloop, paint }) {
   // Gives ViewControls access to OrbitControls inside the Canvas.
   const controlsRef = useRef(null);
   // Remaining zoom shared by ViewControls and ZoomAnimator
@@ -17,7 +18,6 @@ function CarScene({ frameloop, paintColor }) {
   const hotspotLayerRef = useRef(null);
   return (
     <>
-      {/* Text alternative for the Canvas (WCAG 1.1.1) */}
       <div className="scene">
         {/* Text alternative for the Canvas (WCAG 1.1.1) */}
         <div
@@ -38,15 +38,13 @@ function CarScene({ frameloop, paintColor }) {
             <Suspense fallback={null}>
               {/* Bounds fits the camera to the car on every screen size. */}
               <Bounds fit clip observe margin={1.1}>
-                <Car
-                  paintColor={paintColor}
-                  hotspotLayerRef={hotspotLayerRef}
-                />
+                <Car paint={paint} hotspotLayerRef={hotspotLayerRef} />
               </Bounds>
             </Suspense>
             {/* Rotate, zoom and pan the camera with mouse or touch. */}
             <OrbitControls ref={controlsRef} makeDefault />
             <ZoomAnimator zoomRef={zoomRef} />
+            <HotspotReveal layerRef={hotspotLayerRef} />
           </Canvas>
         </div>
         <div ref={hotspotLayerRef} className="hotspot-layer" />

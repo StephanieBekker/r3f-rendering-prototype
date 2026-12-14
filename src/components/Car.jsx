@@ -10,9 +10,14 @@ const DOORS = [
   { name: "Driver_Door", label: "driver door" },
   { name: "Passenger_Door", label: "passenger door" },
 ];
+// Material values per finish. Metallic keeps the values from the model.
+const FINISHES = {
+  Solid: { metalness: 0, roughness: 0.3 },
+  Metallic: { metalness: 0.5, roughness: 0.04 },
+};
 
 // BMW M4 model from a .glb file
-function Car({ paintColor, hotspotLayerRef }) {
+function Car({ paint, hotspotLayerRef }) {
   const { scene, nodes, materials, animations } = useGLTF(MODEL_PATH);
   const invalidate = useThree((state) => state.invalidate);
   const [mixer] = useState(() => new AnimationMixer(scene));
@@ -26,9 +31,13 @@ function Car({ paintColor, hotspotLayerRef }) {
   // A direct material change does not make R3F draw a frame.
   // invalidate() requests one frame, which version B needs.
   useEffect(() => {
-    materials.CarPaint.color.set(paintColor);
+    // setValues sets color, metalness and roughness in one call.
+    materials.CarPaint.setValues({
+      color: paint.value,
+      ...FINISHES[paint.finish],
+    });
     invalidate();
-  }, [materials, paintColor, invalidate]);
+  }, [materials, paint, invalidate]);
 
   // Animation action for door clip from Blender
   function doorAction(name) {
@@ -48,7 +57,7 @@ function Car({ paintColor, hotspotLayerRef }) {
     // Without reset() the first frame in version B gets the idle time as delta.
     timer.reset();
     invalidate();
-    setOpenDoors({ ...openDoors, [name]: open });
+    setOpenDoors((current) => ({ ...current, [name]: open }));
   }
 
   // Updates the door animation and requests frames while a door moves.

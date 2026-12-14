@@ -8,7 +8,7 @@ function VersionNav({ frameloop }) {
             href="?frameloop=always"
             aria-current={frameloop === "always" ? "page" : undefined}
           >
-            A: Continuous rendering
+            A Continuous rendering
           </a>
         </li>
         <li>
@@ -16,7 +16,7 @@ function VersionNav({ frameloop }) {
             href="?frameloop=demand"
             aria-current={frameloop === "demand" ? "page" : undefined}
           >
-            B: On-demand rendering
+            B On-demand rendering
           </a>
         </li>
       </ul>
