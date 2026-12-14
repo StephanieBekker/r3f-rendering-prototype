@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { AnimationMixer, Box3, LoopOnce, Timer, Vector3 } from "three";
 import { createPortal, useFrame, useThree } from "@react-three/fiber";
 import { useGLTF } from "@react-three/drei";
@@ -27,6 +27,9 @@ function Car({ paint, hotspotLayerRef }) {
     new Box3().setFromObject(scene).getCenter(new Vector3()),
   );
   const [openDoors, setOpenDoors] = useState({});
+  // Hotspots wait for the camera move
+  const [showHotspots, setShowHotspots] = useState(false);
+  const startPosition = useRef(null);
 
   // A direct material change does not make R3F draw a frame.
   // invalidate() requests one frame, which version B needs.
@@ -68,11 +71,21 @@ function Car({ paint, hotspotLayerRef }) {
     if (moving) invalidate();
   });
 
+  // Mounts hotspots after Bounds moves the camera
+  useFrame(({ camera }) => {
+    if (showHotspots) return;
+    if (startPosition.current === null) {
+      startPosition.current = camera.position.clone();
+    } else if (!camera.position.equals(startPosition.current)) {
+      setShowHotspots(true);
+    }
+  });
+
   return (
     <>
       <primitive object={scene} />
       {/* createPortal renders each hotspot inside its door node, so it moves with the door. */}
-      {DOORS.map((door) => (
+      {showHotspots && DOORS.map((door) => (
         <Fragment key={door.name}>
           {createPortal(
             <DoorHotspot

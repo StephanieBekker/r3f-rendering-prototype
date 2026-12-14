@@ -131,20 +131,6 @@ main {
   z-index: 2;
   overflow: hidden;
   pointer-events: none;
-  transition: opacity 0.6s ease-out;
-}
-
-/* Hidden until start camera move ends */
-.hotspot-layer:not(.is-ready) {
-  visibility: hidden;
-  opacity: 0;
-}
-
-/* No fade when user prefers less motion */
-@media (prefers-reduced-motion: reduce) {
-  .hotspot-layer {
-    transition: none;
-  }
 }
 
 /* Door hotspot, white dot in a see-through ring. 24px meets WCAG 2.5.8 target size. */

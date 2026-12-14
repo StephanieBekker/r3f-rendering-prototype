@@ -2,7 +2,6 @@ import { Suspense, useRef } from "react";
 import { Canvas } from "@react-three/fiber";
 import { Bounds, OrbitControls } from "@react-three/drei";
 import Car from "./Car.jsx";
-import HotspotReveal from "./HotspotReveal.jsx";
 import StudioEnvironment from "./StudioEnvironment.jsx";
 import ViewControls from "./ViewControls.jsx";
 import ZoomAnimator from "./ZoomAnimator.jsx";
@@ -44,7 +43,6 @@ function CarScene({ frameloop, paint }) {
             {/* Rotate, zoom and pan the camera with mouse or touch. */}
             <OrbitControls ref={controlsRef} makeDefault />
             <ZoomAnimator zoomRef={zoomRef} />
-            <HotspotReveal layerRef={hotspotLayerRef} />
           </Canvas>
         </div>
         <div ref={hotspotLayerRef} className="hotspot-layer" />
