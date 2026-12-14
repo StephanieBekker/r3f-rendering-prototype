@@ -1,4 +1,4 @@
-/* Page font and colors, without the default margin */
+/* Page font and colors, no default margin */
 body {
   margin: 0;
   font-family: system-ui, sans-serif;
@@ -14,8 +14,7 @@ body {
   height: 100dvh;
 }
 
-/* Header on top of the scene. 
-Only the title and links take pointer events, so the car can be dragged under it. */
+/* Header on scene, car stays draggable beneath */
 header {
   position: absolute;
   inset: 0 0 auto;
@@ -48,9 +47,7 @@ h1 {
   font-weight: 300;
 }
 
-/* The open version as a dark label after the title */
-/* line-height 1 and more bottom padding center the letters in the label */
-/* Top margin moves the label down to the middle of the lowercase title letters */
+/* Open version as dark label, centered on title */
 .version-badge {
   margin-top: 0.25rem;
   padding: 0.25rem 0.65rem 0.375rem;
@@ -87,7 +84,7 @@ nav a:hover {
   background: #ebe7e1;
 }
 
-/* Marks the open version with fill and bold text, not only color (WCAG 1.4.1). */
+/* Fill and bold mark open version (WCAG 1.4.1) */
 nav a[aria-current="page"] {
   font-weight: 600;
   color: #f7f5f2;
@@ -95,7 +92,7 @@ nav a[aria-current="page"] {
   border-color: #2b2a28;
 }
 
-/* One grid cell. The view buttons and the paint panel lie on top of the scene. */
+/* One grid cell, buttons and panel on top of scene */
 main {
   display: grid;
   grid-template-rows: 1fr;
@@ -103,8 +100,7 @@ main {
   min-height: 0;
 }
 
-/* Soft light studio behind the transparent Canvas */
-/* Static CSS and the same in A and B, so it adds no frames */
+/* Static studio background, same in A and B */
 .scene {
   grid-area: 1 / 1;
   position: relative;
@@ -181,7 +177,7 @@ main {
   pointer-events: none;
 }
 
-/* Round icon buttons at the bottom center of the scene, under the hotspot layer */
+/* Round view buttons, bottom center of scene */
 .view-controls {
   position: relative;
   z-index: 1;
@@ -204,7 +200,7 @@ main {
   cursor: pointer;
 }
 
-/* Light see-through look for buttons and panel, without backdrop-filter, so nothing is blurred each frame */
+/* See-through look without backdrop-filter blur */
 .view-controls button,
 .paint-picker {
   background: linear-gradient(rgb(255 255 255 / 0.75), rgb(255 255 255 / 0.4));
@@ -218,20 +214,20 @@ main {
   background: rgb(255 255 255 / 0.85);
 }
 
-/* Paint panel on top of the scene, under the hotspot layer, so a hotspot is never hidden */
+/* Paint panel on scene, under hotspot layer */
 .paint-picker {
   position: relative;
   z-index: 1;
   grid-area: 1 / 1;
   align-self: start;
   justify-self: end;
-  /* Top margin places the panel a little below the top edge */
+  /* Gap below top edge */
   margin: 4.5rem 1rem 1rem;
   padding: 1rem 1.25rem 1.25rem;
   border-radius: 0.75rem;
 }
 
-/* Small screens. The panel is a full width sheet under the scene with 6 colors in each row. */
+/* Small screens, full width sheet with 6 colors per row */
 @media (width < 40rem) {
   .paint-picker {
     grid-area: 2 / 1;
@@ -246,7 +242,7 @@ main {
   }
 }
 
-/* Float keeps the heading inside the panel and off the border line */
+/* Float keeps heading off border line */
 .paint-picker > legend {
   float: left;
   width: 100%;
@@ -276,7 +272,7 @@ main {
   color: #555;
 }
 
-/* The radio itself is a round paint dot with a glossy highlight line */
+/* Radio as round paint dot with gloss line */
 .finish-group input {
   appearance: none;
   width: 2rem;
@@ -295,14 +291,14 @@ main {
   cursor: pointer;
 }
 
-/* Dark ring on the chosen color, so color is not the only sign (WCAG 1.4.1, 1.4.11) */
+/* Dark ring marks chosen color (WCAG 1.4.1, 1.4.11) */
 .finish-group input:checked {
   box-shadow:
     0 0 0 3px #fbfaf8,
     0 0 0 5px #1d1d1f;
 }
 
-/* Focus ring outside the chosen ring, so both show */
+/* Focus ring outside chosen ring */
 .finish-group input:focus-visible {
   outline-offset: 7px;
 }
