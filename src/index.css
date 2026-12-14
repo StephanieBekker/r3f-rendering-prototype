@@ -1,54 +1,127 @@
-/* Remove the default page margin. */
+/* Page font and colors, without the default margin */
 body {
   margin: 0;
   font-family: system-ui, sans-serif;
+  color: #1d1d1f;
+  background: #f7f5f2;
 }
 
 /* The app fills the viewport. dvh follows the browser bars on mobile. */
 #root {
+  position: relative;
   display: flex;
   flex-direction: column;
   height: 100dvh;
 }
 
+/* Header on top of the scene. 
+Only the title and links take pointer events, so the car can be dragged under it. */
 header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1rem;
-  padding: 0.5rem 1rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  pointer-events: none;
+}
+
+header h1,
+header nav {
+  pointer-events: auto;
 }
 
 h1 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   margin: 0;
-  font-size: 1.25rem;
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
+/* Lighter weight for the word Prototype */
+.title-light {
+  font-weight: 300;
+}
+
+/* The open version as a dark label after the title */
+/* line-height 1 and more bottom padding center the letters in the label */
+/* Top margin moves the label down to the middle of the lowercase title letters */
+.version-badge {
+  margin-top: 0.25rem;
+  padding: 0.25rem 0.65rem 0.375rem;
+  font-size: 0.8125rem;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #f7f5f2;
+  background: #2b2a28;
+  border-radius: 999px;
+}
 nav ul {
   display: flex;
-  gap: 1rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-/* Marks the open version, without relying on color (WCAG 1.4.1). */
+/* Version links as round pill buttons */
+nav a {
+  display: inline-block;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.875rem;
+  color: #1d1d1f;
+  text-decoration: none;
+  border: 1px solid #b8b1a7;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+nav a:hover {
+  background: #ebe7e1;
+}
+
+/* Marks the open version with fill and bold text, not only color (WCAG 1.4.1). */
 nav a[aria-current="page"] {
-  font-weight: bold;
+  font-weight: 600;
+  color: #f7f5f2;
+  background: #2b2a28;
+  border-color: #2b2a28;
 }
 
-/* main and the 3D scene take the rest of the height. min-height: 0 lets them shrink. */
+/* One grid cell. The view buttons and the paint panel lie on top of the scene. */
 main {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-rows: 1fr;
   flex: 1;
   min-height: 0;
 }
 
+/* Soft light studio behind the transparent Canvas */
+/* Static CSS and the same in A and B, so it adds no frames */
 .scene {
+  grid-area: 1 / 1;
   position: relative;
-  flex: 1;
   min-height: 0;
+  background: radial-gradient(
+    ellipse 90% 70% at 50% 45%,
+    #f5f3ef,
+    #e2ddd5 70%,
+    #cfc7bc
+  );
+}
+
+/* Paint panel under the scene on small screens */
+@media (width < 40rem) {
+  main {
+    grid-template-rows: 1fr auto;
+  }
 }
 
 .scene-canvas {
@@ -59,7 +132,7 @@ main {
 .hotspot-layer {
   position: absolute;
   inset: 0;
-  isolation: isolate;
+  z-index: 2;
   overflow: hidden;
   pointer-events: none;
 }
@@ -69,19 +142,21 @@ main {
   width: 1.5rem;
   height: 1.5rem;
   padding: 0;
-  border: 2px solid rgb(255 255 255/ 0.9);
+  border: 2px solid rgb(255 255 255 / 0.9);
   border-radius: 50%;
-  background: radial-gradient(#fff 0 28%, rgb(255 255 255/ 0.35) 32%);
+  background: radial-gradient(#fff 0 28%, rgb(255 255 255 / 0.35) 32%);
   box-shadow: 0 0 0 1px rgb(0 0 0 / 0.3);
+  cursor: pointer;
   pointer-events: auto;
 }
 
 /* Stronger ring on hover, no animation */
 .hotspot:hover {
-  background: radial-gradient(#fff 0 28%, rgb(255 255 255/ 0.6) 32%);
+  background: radial-gradient(#fff 0 28%, rgb(255 255 255 / 0.6) 32%);
 }
 
-.hotspot:focus-visible {
+/* Focus ring for all buttons, links and paint colors */
+:focus-visible {
   outline: 3px solid #005fcc;
   outline-offset: 2px;
 }
@@ -92,33 +167,128 @@ main {
   pointer-events: none;
 }
 
-/* Paint colors under the 3D scene */
-fieldset {
+/* Round icon buttons at the bottom center of the scene, under the hotspot layer */
+.view-controls {
+  position: relative;
+  z-index: 1;
+  grid-area: 1 / 1;
+  align-self: end;
+  justify-self: center;
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: 0.5rem 1rem;
+  gap: 0.75rem;
+  padding: 1rem;
 }
 
-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.4rem 0.8rem;
+.view-controls button {
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
   font: inherit;
-  cursor: pointer;
-}
-
-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  cursor: pointer;
-}
-
-.swatch {
-  width: 1.25rem;
-  height: 1.25rem;
-  border: 1px solid #000;
+  font-size: 1.25rem;
+  color: #1d1d1f;
   border-radius: 50%;
+  cursor: pointer;
+}
+
+/* Light see-through look for buttons and panel, without backdrop-filter, so nothing is blurred each frame */
+.view-controls button,
+.paint-picker {
+  background: linear-gradient(rgb(255 255 255 / 0.75), rgb(255 255 255 / 0.4));
+  border: 1px solid rgb(255 255 255 / 0.9);
+  box-shadow:
+    0 8px 24px rgb(60 50 40 / 0.15),
+    inset 0 1px 0 rgb(255 255 255 / 0.9);
+}
+
+.view-controls button:hover {
+  background: rgb(255 255 255 / 0.85);
+}
+
+/* Paint panel on top of the scene, under the hotspot layer, so a hotspot is never hidden */
+.paint-picker {
+  position: relative;
+  z-index: 1;
+  grid-area: 1 / 1;
+  align-self: start;
+  justify-self: end;
+  /* Top margin places the panel a little below the top edge */
+  margin: 4.5rem 1rem 1rem;
+  padding: 1rem 1.25rem 1.25rem;
+  border-radius: 0.75rem;
+}
+
+/* Small screens. The panel is a full width sheet under the scene with 6 colors in each row. */
+@media (width < 40rem) {
+  .paint-picker {
+    grid-area: 2 / 1;
+    justify-self: stretch;
+    margin: 0;
+    border-radius: 1rem 1rem 0 0;
+  }
+
+  .paint-picker .finish-group {
+    grid-template-columns: repeat(6, 2rem);
+    justify-content: space-between;
+  }
+}
+
+/* Float keeps the heading inside the panel and off the border line */
+.paint-picker > legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 0.5rem;
+  padding: 0;
+  font-weight: 600;
+}
+
+/* Solid and Metallic with 4 colors in each row */
+.finish-group {
+  clear: both;
+  display: grid;
+  grid-template-columns: repeat(4, 2rem);
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0.5rem 0 0;
+  border: 0;
+}
+
+.finish-group + .finish-group {
+  margin-top: 1rem;
+}
+
+.finish-group legend {
+  padding: 0;
+  font-size: 0.875rem;
+  color: #555;
+}
+
+/* The radio itself is a round paint dot with a glossy highlight line */
+.finish-group input {
+  appearance: none;
+  width: 2rem;
+  height: 2rem;
+  margin: 0;
+  border: 1px solid rgb(0 0 0 / 0.45);
+  border-radius: 50%;
+  background-image: linear-gradient(
+    165deg,
+    rgb(255 255 255 / 0.6),
+    rgb(255 255 255 / 0.1) 40%,
+    rgb(255 255 255 / 0.55) 43%,
+    rgb(255 255 255 / 0) 48%,
+    rgb(0 0 0 / 0.3)
+  );
+  cursor: pointer;
+}
+
+/* Dark ring on the chosen color, so color is not the only sign (WCAG 1.4.1, 1.4.11) */
+.finish-group input:checked {
+  box-shadow:
+    0 0 0 3px #fbfaf8,
+    0 0 0 5px #1d1d1f;
+}
+
+/* Focus ring outside the chosen ring, so both show */
+.finish-group input:focus-visible {
+  outline-offset: 7px;
 }

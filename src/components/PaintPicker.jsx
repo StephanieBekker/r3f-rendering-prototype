@@ -2,12 +2,11 @@ import paintColors from "../data/paintColors.js";
 
 const FINISHES = ["Solid", "Metallic"];
 
-// Radio group for paint colors, grouped by finish, beside the 3D scene
+// Radio group for paint colors, grouped by finish, on top of the 3D scene
 function PaintPicker({ paint, onChange }) {
   return (
     <fieldset className="paint-picker">
       <legend>Paint color</legend>
-      <p className="paint-name">{paint.name}</p>
       {/* All inputs share one name, so Solid and Metallic form one radio group. */}
       {FINISHES.map((finish) => (
         <fieldset key={finish} className="finish-group">

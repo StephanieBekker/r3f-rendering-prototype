@@ -8,13 +8,19 @@ import paintColors from "./data/paintColors.js";
 const params = new URLSearchParams(window.location.search);
 const frameloop = params.get("frameloop") === "demand" ? "demand" : "always";
 
+// The frameloop value with a capital letter, shown in the title
+const versionName = frameloop === "demand" ? "Demand" : "Always";
+
 function App() {
   // Paint color as React state, shared by PaintPicker and Car
   const [paint, setPaint] = useState(paintColors[0]);
   return (
     <>
       <header>
-        <h1>BMW M4 prototype: {frameloop}</h1>
+        <h1>
+          BMW M4 <span className="title-light">Prototype</span>{" "}
+          <span className="version-badge">{versionName}</span>
+        </h1>
         <VersionNav frameloop={frameloop} />
       </header>
       <main>
